@@ -1,7 +1,7 @@
-import { ApiError } from "../utils/ApiError";
-import { AsyncHandler } from "../utils/AsyncHandler";
-import User from "../models/user.models.js";
-import { ApiResponse } from "../utils/ApiResponse";
+import { ApiError } from "../utils/ApiError.js";
+import { AsyncHandler } from "../utils/AsyncHandler.js";
+import {User} from "../models/user.models.js";
+import { ApiResponse } from "../utils/ApiResponse.js";
 
 const registerUser = AsyncHandler(async(req, res)=>{
     // Registration logic will be here

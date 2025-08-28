@@ -5,17 +5,16 @@ const connectDB= async ()=>{
         const connectionInstance = await mongoose.connect(`${process.env.MONGODB_URL}${process.env.DB_NAME}`)
 
         console.log(`MongoDB is successfully connected to ${connectionInstance.connection.host}`);
-        
-        
+
     } catch (error) {
         console.log('There is an error while connecting to the database', error);
         process.exit(1);
         
     }
-
-    mongoose.connection.on("disconnected",reconnectDB)
-    mongoose.connection.on("connected",()=> console.log("MongoDB is connected succesfully"))
-    mongoose.connection.on("error",(err)=> console.log("There is an error in MongoDB connection", err))
+    mongoose.connection.on("connected", ()=>console.log("The mongoDB is connected succesfully"))
+    mongoose.connection.on("error", (err)=>console.log("The mongoDB is connection is having some problem at the moment", err))
+    mongoose.connection.on("disconnected", ()=>{console.log("The mongoDB is connection is lost at the moment. Reconnecting.......")
+  reconnectDB()})
 
     const reconnectDB=()=>{
         setTimeout(async() => {
